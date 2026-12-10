@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Валідація та збереження даних форм</title>
+<meta name="claude:search" content="Навчальний інтерактив для 11 класу з веб-технологій про валідацію сайта та збереження даних форм. Містить теорію, тренажер із підказками, тест із 10 завдань різних типів та підсумкову оцінку за 12-бальною шкалою. Схожий на урок або онлайн-тест.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#5d6679;--ac:#3b5bdb;--ac2:#e7ecff;--ok:#1f8a4c;--okb:#e3f6ea;--bad:#c92a2a;--badb:#fdeaea;--bd:#d9deea;--code:#f0f2f8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151821;--card:#1e2230;--tx:#e8ebf3;--mu:#a2a9bb;--ac:#7c9cff;--ac2:#27304d;--ok:#5fd08a;--okb:#16301f;--bad:#ff8787;--badb:#3a1d1d;--bd:#323850;--code:#161a26}}
+:root[data-theme="dark"]{--bg:#151821;--card:#1e2230;--tx:#e8ebf3;--mu:#a2a9bb;--ac:#7c9cff;--ac2:#27304d;--ok:#5fd08a;--okb:#16301f;--bad:#ff8787;--badb:#3a1d1d;--bd:#323850;--code:#161a26;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:820px;margin:auto}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.2rem;margin:0 0 10px}h3{font-size:1.02rem;margin:14px 0 6px}
+.sub{color:var(--mu);margin:0}
+nav{display:flex;gap:6px;max-width:820px;margin:8px auto;padding:0 16px;flex-wrap:wrap}
+nav button{flex:1;min-width:110px;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:820px;margin:auto;padding:8px 16px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.note{background:var(--ac2);border-radius:10px;padding:10px 12px;margin:10px 0}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--ac2)}td.w{color:var(--bad)}td.r{color:var(--ok)}
+.q{font-weight:600;margin-bottom:8px}.tag{display:inline-block;font-size:.75rem;background:var(--ac2);color:var(--ac);border-radius:99px;padding:1px 9px;margin-left:6px;font-weight:500}
+label.o{display:block;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;margin:5px 0;cursor:pointer}
+label.o:has(input:checked){border-color:var(--ac);background:var(--ac2)}
+.ln{display:block;width:100%;text-align:left;white-space:pre;background:var(--code);color:var(--tx);border:1px solid transparent;padding:3px 8px;cursor:pointer;font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+.ln.sel{border-color:var(--ac);background:var(--ac2)}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}.row>span{flex:1;min-width:150px}
+select,input[type=text]{font:inherit;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);max-width:100%}
+input[type=text]{width:100%}
+.btn{padding:9px 16px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;cursor:pointer;margin:10px 8px 0 0}
+.btn.g{background:var(--ac2);color:var(--ac)}.btn:disabled{opacity:.5;cursor:default}
+.fb{margin-top:10px;padding:8px 12px;border-radius:8px;display:none}.fb.ok{display:block;background:var(--okb);color:var(--ok)}.fb.bad{display:block;background:var(--badb);color:var(--bad)}.fb.hint{display:block;background:var(--ac2);color:var(--tx)}
+.big{font-size:2.4rem;font-weight:700;color:var(--ac)}
+.bar{height:10px;background:var(--code);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.sc{display:flex;justify-content:space-between;margin:12px 0 4px}
+</style>
+</head>
+<body>
+<header><h1>Валідація та збереження даних форм</h1><p class="sub">Веб-технології · 11 клас · Розділ 4. Вебпрограмування, п. 4.6</p></header>
+<nav id="nav"><button class="on" data-t="th">📖 Теорія</button><button data-t="tr">🛠 Тренажер (4 бали)</button><button data-t="ts">📝 Тест (8 балів)</button><button data-t="gr">🏆 Оцінка</button></nav>
+<main>
+<section id="th" class="on">
+<div class="card"><h2>Що таке валідація</h2>
+<p><b>Валідація</b> (від латин. <i>validus</i> — сильний) — визнання чогось законним, дійсним на основі об’єктивних доказів того, що вимоги виконано, а мету досягнуто (означення зі стандарту ISO 9000).</p>
+<p><b>Валідація сайта</b> — перевірка синтаксичних помилок, вкладеності тегів, правильності посилань та інших критеріїв. Її виконують <b>валідатори</b> — сервіси, які звіряють HTML-код зі стандартом.</p>
+<h3>Навіщо вона потрібна</h3>
+<ul><li>Сайт однаково відображається в різних браузерах (незакритий тег може «зламати» сторінку).</li>
+<li>Пошукові системи віддають перевагу сайтам із валідним кодом: помилки (незакриті теги, биті посилання, зламана структура) знижують позиції в пошуковій видачі, а отже, шкодять SEO та SMM.</li>
+<li>Від валідності синтаксису залежить коректність відображення всіх елементів сайта.</li></ul>
+<div class="note">Кросбраузерність гарантує відповідність нормам <b>W3C</b>. Але інколи для неї доводиться застосовувати не зовсім «валідні» способи: коментарі (для IE), CSS-хаки, зміну стилів через JavaScript.</div></div>
+
+<div class="card"><h2>Найпоширеніші помилки</h2>
+<ul><li><b>Тег не закритий</b> — парні теги мають відкривальний і закривальний тег.</li>
+<li><b>Порушення вкладеності</b> — тег, відкритий останнім, закривається першим.</li>
+<li><b>Атрибут <code>style</code></b> і <b>вкладений CSS</b> — збільшують обсяг HTML та ускладнюють редагування; стилі краще зберігати в окремих файлах.</li>
+<li><b>Missing DOCTYPE</b> — елемент <code>&lt;!DOCTYPE&gt;</code> залежить від регістру.</li>
+<li><b>There is no such element</b> — тег записано у верхньому регістрі.</li>
+<li><b>required attribute "alt" not specified</b> — не вказано <code>alt</code>.</li>
+<li><b>Missing " "</b> — значення атрибута без лапок.</li></ul>
+<div class="tbl"><table><tr><th>Помилка</th><th>Неправильно</th><th>Правильно</th></tr>
+<tr><td>Вкладеність</td><td class="w"><code>&lt;p&gt;&lt;b&gt;Lorem&lt;/p&gt;&lt;/b&gt;</code></td><td class="r"><code>&lt;p&gt;&lt;b&gt;Lorem&lt;/b&gt;&lt;/p&gt;</code></td></tr>
+<tr><td>Регістр тегів</td><td class="w"><code>&lt;P&gt;&lt;B&gt;lorem&lt;/B&gt;&lt;/P&gt;</code></td><td class="r"><code>&lt;p&gt;&lt;b&gt;lorem&lt;/b&gt;&lt;/p&gt;</code></td></tr>
+<tr><td>Атрибут alt</td><td class="w"><code>&lt;img src="girl.png"&gt;</code></td><td class="r"><code>&lt;img src="girl.png" alt="lorem"&gt;</code></td></tr>
+<tr><td>Лапки</td><td class="w"><code>&lt;img src=girl.png width=189&gt;</code></td><td class="r"><code>&lt;img src="girl.png" width="189"&gt;</code></td></tr></table></div></div>
+
+<div class="card"><h2>Як перевірити сайт</h2>
+<p>Найпоширеніший спосіб — онлайн-сервіси (наприклад, <b>validator.w3.org</b> на сайті консорціуму W3C) та плагіни для браузерів. Валідатор перевіряє: HTML, CSS, коректність посилань, інтернаціоналізацію (кодування й мову сайта).</p>
+<p>Результат поділяється на <b>помилки</b> (швидше за все створюватимуть проблеми) та <b>попередження</b> (не зашкодять сайту, але суперечать стандартам).</p>
+<div class="note">Після повідомлення про помилки: уважно перегляньте код → перевірте валідацію → проскануйте заново. Цикл повторюють, доки перевірка не дасть позитивного результату. Валідатори не завжди мають рацію — деякі помилки не заважають браузерам.</div></div>
+
+<div class="card"><h2>Валідація та збереження даних форм</h2>
+<p>У формах можна задати <b>правила валідації</b>: обов’язкові поля (<code>required</code>), тип даних — лише букви чи цифри, e-mail (<code>type="email"</code>), URL (<code>type="url"</code>) тощо. Вони забезпечують правильність заповнення форми відвідувачем.</p>
+<p>Дані користувача потрапляють у скрипт на сервері — <b>обробник форми</b>. Там їх можуть <b>зберегти в базі даних</b> або <b>надіслати електронною поштою</b>.</p>
+<ul><li>Форму заповнено без помилок → сторінка успішного заповнення або переадресація на задану сторінку.</li>
+<li>Форма опитування чи голосування → одразу відображається сторінка із загальними результатами.</li></ul></div>
+</section>
+
+<section id="tr"><div class="card"><h2>Тренажер</h2><p class="sub">4 завдання по 1 балу. Є підказка і друга спроба (правильна відповідь з другої спроби — 0,5 бала).</p></div><div id="trl"></div></section>
+<section id="ts"><div class="card"><h2>Тест</h2><p class="sub">10 завдань різних типів, разом 8 балів (по 0,8 за завдання).</p></div><div id="tsl"></div><button class="btn" id="fin">Завершити тест</button><div class="fb" id="tsf"></div></section>
+<section id="gr"><div class="card" id="grc"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let uid=0;
+function build(q,box){
+ const id='q'+(++uid);let h='';
+ if(q.t=='single'||q.t=='multi')h=q.o.map((o,i)=>`<label class="o"><input type="${q.t=='single'?'radio':'checkbox'}" name="${id}" value="${i}"> ${o}</label>`).join('');
+ if(q.t=='match'){const r=sh(q.p.map((p,i)=>[p[1],i]));h=q.p.map((p,i)=>`<div class="row"><span>${p[0]}</span><select data-i="${i}"><option value="">— обери —</option>${r.map(x=>`<option value="${x[1]}">${x[0]}</option>`).join('')}</select></div>`).join('')}
+ if(q.t=='order')h=sh(q.p.map((p,i)=>[p,i])).map(x=>`<div class="row"><select data-i="${x[1]}"><option value="">№</option>${q.p.map((_,k)=>`<option>${k+1}</option>`).join('')}</select><span>${x[0]}</span></div>`).join('');
+ if(q.t=='fill')h='<input type="text" placeholder="Твоя відповідь" autocomplete="off">';
+ if(q.t=='click')h=q.l.map((l,i)=>`<button class="ln" data-i="${i}">${esc(l)}</button>`).join('');
+ box.innerHTML=h;let sel=-1;
+ if(q.t=='click')box.querySelectorAll('.ln').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;box.querySelectorAll('.ln').forEach(x=>x.classList.toggle('sel',x==b))});
+ box.get=()=>{
+  const ins=[...box.querySelectorAll('input:checked')].map(x=>+x.value);
+  if(q.t=='single')return ins[0]===q.a?1:0;
+  if(q.t=='multi')return ins.length==q.a.length&&q.a.every(x=>ins.includes(x))?1:0;
+  if(q.t=='match'){let c=0;box.querySelectorAll('select').forEach(s=>{if(s.value!==''&&+s.value==+s.dataset.i)c++});return c/q.p.length}
+  if(q.t=='order'){let c=0;box.querySelectorAll('select').forEach(s=>{if(+s.value==+s.dataset.i+1)c++});return c/q.p.length}
+  if(q.t=='fill')return q.ok(box.querySelector('input').value.trim())?1:0;
+  if(q.t=='click')return sel===q.a?1:0};
+ box.lock=()=>box.querySelectorAll('input,select,.ln').forEach(x=>x.disabled=true);
+}
+const TR=[
+{t:'click',n:'Знайди помилку',q:'Клікни на рядок, у якому порушено вкладеність тегів.',l:['<div>','  <p><b>Привіт</p></b>','  <img src="a.png" alt="a">','</div>'],a:1,h:'Тег, відкритий останнім, має закриватися першим.',e:'Правильно: <p><b>Привіт</b></p>.'},
+{t:'fill',n:'Виправ код',q:'Запиши виправлений тег так, щоб валідатор не видав помилок (Missing " "): <code>&lt;img src=cat.png alt=cat&gt;</code>',ok:v=>/src\s*=\s*"cat\.png"/.test(v)&&/alt\s*=\s*"cat"/.test(v),h:'Значення атрибутів мають бути в лапках.',e:'Правильно: <img src="cat.png" alt="cat">.'},
+{t:'match',n:'Повідомлення валідатора',q:'Добери виправлення до повідомлення валідатора.',p:[['Missing DOCTYPE','Записати &lt;!DOCTYPE&gt; коректно, у правильному регістрі'],['There is no such element','Записати теги малими літерами'],['required attribute "alt" not specified','Додати атрибут alt до &lt;img&gt;']],h:'Згадай, що означає кожне повідомлення в тексті теорії.',e:'DOCTYPE — регістр; no such element — теги у верхньому регістрі; alt — обов’язковий атрибут.'},
+{t:'match',n:'Правила валідації форм',q:'Добери правило валідації до поля форми.',p:[['Електронна пошта','type="email"'],['Адреса сайта','type="url"'],['Тільки цифри','type="number"'],['Поле обов’язкове для заповнення','required']],h:'Тип поля підказує браузеру, які дані очікуються.',e:'email, url, number задають тип даних, required — обов’язковість.'}];
+const TS=[
+{t:'single',tag:'Один варіант',q:'Що таке валідація сайта?',o:['Перевірка синтаксичних помилок, вкладеності тегів та інших критеріїв','Прискорення завантаження сторінок','Переклад сайта іншою мовою','Створення дизайну сайта'],a:0,e:'Валідація — перевірка коду на відповідність стандарту.'},
+{t:'single',tag:'Один варіант',q:'Яка організація встановлює правила валідності коду?',o:['Google','W3C','Microsoft','ISO 9000'],a:1,e:'Правила встановлює консорціум W3C.'},
+{t:'multi',tag:'Кілька варіантів',q:'Як валідний код впливає на сайт? (обери всі правильні)',o:['Сайт краще відображається в різних браузерах','Пошукові системи віддають перевагу валідним сайтам','Збільшується швидкість роботи інтернет-провайдера','Помилки в розмітці стають непомітними для користувачів'],a:[0,1],e:'Валідність впливає на відображення та індексацію сайта.'},
+{t:'single',tag:'Правда / Хибно',q:'Правда чи хибно: незакритий тег або порушена вкладеність можуть призвести до того, що сторінка відображатиметься в різних браузерах по-різному.',o:['Правда','Хибно'],a:0,e:'Так, це приклад 1 з підручника.'},
+{t:'click',tag:'Знайди помилку',q:'Клікни на рядок із помилкою Missing " ".',l:['<form action="send.php" method="post">','  <input type=text name="login">','  <button type="submit">OK</button>','</form>'],a:1,e:'Значення type має бути в лапках: type="text".'},
+{t:'fill',tag:'Введи відповідь',q:'Який обов’язковий атрибут потрібно вказати для <code>&lt;img&gt;</code>, щоб не отримати повідомлення «required attribute not specified»? (одне слово)',ok:v=>/^alt$/i.test(v.replace(/["']/g,'')),e:'Це атрибут alt.'},
+{t:'match',tag:'Відповідність',q:'Добери опис до помилки.',p:[['Тег не закритий','Забули дописати закривальний тег'],['Порушення вкладеності','Тег відкрито в одному блоці, а закрито в іншому'],['Атрибут style','Збільшує обсяг HTML-коду та ускладнює редагування'],['Missing " "','Значення атрибута записано без лапок']],e:'Повтори розділ «Найпоширеніші помилки».'},
+{t:'order',tag:'Порядок дій',q:'Постав дії в правильному порядку (вибери номер для кожної).',p:['Отримати від валідатора повідомлення про помилки','Уважно переглянути код і виправити його','Повторно запустити перевірку валідації та сканування','Повторювати цикл, доки перевірка не дасть позитивного результату'],e:'Цикл повторюють, доки результат не буде позитивним.'},
+{t:'single',tag:'Один варіант',q:'Що відбувається з даними форми після відправлення на сервер?',o:['Вони зникають без збереження','Потрапляють в обробник форми, де їх зберігають у базі даних або надсилають e-mail','Автоматично потрапляють у CSS-файл сайта','Зберігаються лише в браузері відвідувача'],a:1,e:'Дані обробляє скрипт на сервері — обробник форми.'},
+{t:'multi',tag:'Кілька варіантів',q:'Що можна задати правилами валідації форми? (обери всі правильні)',o:['Обов’язкові для заповнення поля','Тип даних: e-mail, URL, лише цифри чи літери','Колір фону сторінки сайта','Мову програмування сервера'],a:[0,1],e:'Правила контролюють заповнення полів, а не дизайн.'}];
+function mk(list,host,ts){host.innerHTML='';list.forEach((q,i)=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<div class="q">${i+1}. ${q.n?q.n+'. ':''}${q.q}${q.tag?`<span class="tag">${q.tag}</span>`:''}</div><div class="b"></div><div class="ctl"></div><div class="fb"></div>`;host.appendChild(c);q.box=c.querySelector('.b');q.fb=c.querySelector('.fb');q.ctl=c.querySelector('.ctl');q.c=c;build(q,q.box)})}
+const tr=TR.map(()=>({att:0,sc:0,done:false}));let tsDone=false,tsScore=0;
+mk(TR,$('#trl'));
+TR.forEach((q,i)=>{q.ctl.innerHTML='<button class="btn">Перевірити</button><button class="btn g">💡 Підказка</button>';const[b,hb]=q.ctl.children;
+ hb.onclick=()=>{q.fb.className='fb hint';q.fb.innerHTML='💡 '+q.h};
+ b.onclick=()=>{const s=q.box.get(),t=tr[i];t.att++;
+  if(s==1){t.sc=t.att==1?1:.5;t.done=true;q.fb.className='fb ok';q.fb.innerHTML='✅ Правильно! +'+String(t.sc).replace('.',',')+' бала'}
+  else if(t.att==1){q.fb.className='fb bad';q.fb.innerHTML='❌ Не зовсім. Спробуй ще раз — або візьми підказку (друга спроба: до 0,5 бала).'}
+  else{t.sc=s*.5;t.done=true;q.fb.className='fb bad';q.fb.innerHTML='❌ Спроби закінчились. '+q.e+' Бали: '+String(t.sc).replace('.',',')}
+  if(t.done){q.box.lock();b.disabled=hb.disabled=true}}});
+mk(TS,$('#tsl'));
+$('#fin').onclick=function(){if(tsDone)return;tsDone=true;this.disabled=true;tsScore=0;let ok=0;
+ TS.forEach(q=>{const s=q.box.get();tsScore+=s*.8;if(s==1)ok++;q.box.lock();q.fb.className='fb '+(s==1?'ok':'bad');q.fb.innerHTML=(s==1?'✅ Правильно. ':s>0?'◐ Частково. ':'❌ Неправильно. ')+q.e});
+ tsScore=Math.round(tsScore*10)/10;const f=$('#tsf');f.className='fb ok';f.innerHTML=`Результат: ${ok} з 10 завдань правильно · <b>${String(tsScore).replace('.',',')} з 8 балів</b>. Дивись вкладку «Оцінка».`;f.scrollIntoView({behavior:'smooth',block:'center'})};
+const fm=n=>String(Math.round(n*10)/10).replace('.',',');
+function grade(){const a=tr.reduce((s,t)=>s+t.sc,0),b=tsScore,tot=a+b,g=Math.round(tot),lv=g>=10?'Високий рівень':g>=7?'Достатній рівень':g>=4?'Середній рівень':'Початковий рівень';
+ const row=(n,v,m)=>`<div class="sc"><span>${n}</span><b>${fm(v)} / ${m}</b></div><div class="bar"><i style="width:${v/m*100}%"></i></div>`;
+ $('#grc').innerHTML=`<h2>Твоя оцінка</h2>${row('Тренажер',a,4)}${row('Тест',b,8)}<p class="sub">${tr.every(t=>t.done)?'':'Тренажер ще не завершено. '}${tsDone?'':'Тест ще не завершено.'}</p><div style="text-align:center;margin-top:14px"><div class="sub">Разом ${fm(tot)} з 12 балів</div><div class="big">${g} / 12</div><div><b>${lv}</b></div></div>`}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==b.dataset.t));if(b.dataset.t=='gr')grade();scrollTo(0,0)};
+</script>
+</body>
+</html>
